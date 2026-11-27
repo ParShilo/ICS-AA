@@ -28,7 +28,8 @@
 \usepackage[figure,table]{totalcount}
 \usepackage{lastpage}
 
-\usepackage{microtype}
+\usepackage[protrusion=false]{microtype}
+\emergencystretch=2em
 
 \usepackage{hyperref}
 \hypersetup{hidelinks}
@@ -40,9 +41,16 @@
 
 \setlist{nosep}
 
-\newcommand{\ssr}[1]{\begin{center}
-		\LARGE\bfseries{#1}
-	\end{center} \addcontentsline{toc}{chapter}{#1}  }
+\newcommand{\ssr}[1]{%
+	\clearpage
+	\phantomsection
+	\begingroup
+		\setlength{\parindent}{0pt}%
+		\centering\large\bfseries #1\par
+	\endgroup
+	\addcontentsline{toc}{chapter}{#1}%
+	\vspace{10pt}%
+}
 
 \makeatletter
 \renewcommand\LARGE{\@setfontsize\LARGE{22pt}{20}}
@@ -56,7 +64,7 @@
 \titleformat{\section}[block]{\hspace{\parindent}\large\bfseries}{\thesection}{0.5em}{\large\bfseries\raggedright}
 \titleformat{\subsection}[block]{\hspace{\parindent}\large\bfseries}{\thesubsection}{0.5em}{\large\bfseries\raggedright}
 \titleformat{\subsubsection}[block]{\hspace{\parindent}\large\bfseries}{\thesubsubsection}{0.5em}{\large\bfseries\raggedright}
-\titlespacing{\chapter}{12.5mm}{-22pt}{10pt}
+\titlespacing{\chapter}{12.5mm}{0pt}{10pt}
 \titlespacing{\section}{12.5mm}{10pt}{10pt}
 \titlespacing{\subsection}{12.5mm}{10pt}{10pt}
 \titlespacing{\subsubsection}{12.5mm}{10pt}{10pt}
@@ -65,10 +73,7 @@
 \renewcommand{\@biblabel}[1]{#1.}
 \makeatother
 
-\geometry{left=30mm}
-\geometry{right=10mm}
-\geometry{top=20mm}
-\geometry{bottom=20mm}
+\geometry{left=30.5mm, right=11mm, top=21mm, bottom=23mm, includefoot, footskip=10mm}
 
 \onehalfspacing
 
@@ -85,7 +90,6 @@
 \DeclareCaptionLabelSeparator{dash}{~---~}
 \DeclareCaptionLabelSeparator{colon}{:\quad}
 
-% Таблицы подписываются сверху, рисунки снизу
 \captionsetup[figure]{justification=centering, labelsep=dash, position=bottom}
 \captionsetup[table]{justification=raggedright, singlelinecheck=off, labelsep=dash, position=top}
 
@@ -93,9 +97,8 @@
 
 \newcommand{\floor}[1]{\lfloor #1 \rfloor}
 
-% Настройка листингов: длинное тире в подписи Листинг X-- ...
 \captionsetup[lstlisting]{labelsep=dash, justification=raggedright, singlelinecheck=off}
-\lstset{ 
+\lstset{
 	inputpath=source,
 	language=C++,
 	basicstyle=\small\ttfamily,
@@ -131,5 +134,3 @@
 
 \usepackage{etoolbox}
 \patchcmd{\thebibliography}{\chapter*{\bibname}}{}{}{}
-
-\setlength{\emergencystretch}{2em}
